@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Pengajuan - SI-DESA Margamulya</title>
+
+
+    <!-- =====================================================
+         GOOGLE FONT
+    ====================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <!-- =====================================================
+         TAILWIND CSS
+    ====================================================== -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+
+        tailwind.config = {
+
+            theme: {
+
+                extend: {
+
+                    fontFamily: {
+
+                        sans: [
+                            'Poppins',
+                            'sans-serif'
+                        ]
+
+                    },
+
+                    colors: {
+
+                        primary: '#2E7D32',
+
+                        secondary: '#4CAF50',
+
+                        accent: '#F59E0B'
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+</head>
+
+
+<body
+    class="font-sans bg-slate-50 text-slate-800">
+
+
+    <!-- =====================================================
+         SIDEBAR
+         Dibuat otomatis oleh admin.js
+    ====================================================== -->
+
+    <div id="sidebar-container"></div>
+
+
+
+    <!-- =====================================================
+         MODAL DETAIL PENGAJUAN
+    ====================================================== -->
+
+    <div
+        id="modalDetailPengajuan"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+
+        <div
+            class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden">
+
+
+            <!-- Header Modal -->
+
+            <div
+                class="flex items-center justify-between px-6 py-5 border-b border-slate-200">
+
+                <div>
+
+                    <h2
+                        class="text-lg font-bold text-slate-800">
+
+                        Detail Pengajuan
+
+                    </h2>
+
+                    <p
+                        class="text-sm text-slate-500 mt-1">
+
+                        Informasi lengkap pengajuan masyarakat
+
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="btnTutupDetail"
+                    type="button"
+                    class="w-9 h-9 rounded-lg flex items-center justify-center
+                           text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+
+                    ✕
+
+                </button>
+
+            </div>
+
+
+
+            <!-- Isi Modal -->
+
+            <div
+                class="p-6 space-y-5">
+
+
+                <!-- Nama -->
+
+                <div>
+
+                    <p
+                        class="text-xs font-bold uppercase text-slate-400">
+
+                        Nama Lengkap
+
+                    </p>
+
+                    <p
+                        id="detailNama"
+                        class="font-semibold text-slate-800 mt-1">
+
+                        -
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- Kontak -->
+
+                <div>
+
+                    <p
+                        class="text-xs font-bold uppercase text-slate-400">
+
+                        Email / No. HP
+
+                    </p>
+
+                    <p
+                        id="detailKontak"
+                        class="text-slate-700 mt-1">
+
+                        -
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- Kategori -->
+
+                <div>
+
+                    <p
+                        class="text-xs font-bold uppercase text-slate-400">
+
+                        Kategori
+
+                    </p>
+
+                    <span
+                        id="detailKategori"
+                        class="inline-block mt-2 px-3 py-1 rounded-full
+                               bg-green-50 text-green-700
+                               text-xs font-semibold">
+
+                        -
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- Status -->
+
+                <div>
+
+                    <p
+                        class="text-xs font-bold uppercase text-slate-400">
+
+                        Status
+
+                    </p>
+
+                    <span
+                        id="detailStatus"
+                        class="inline-block mt-2 px-3 py-1 rounded-full
+                               bg-red-50 text-red-600
+                               text-xs font-semibold">
+
+                        -
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- Tanggal -->
+
+                <div>
+
+                    <p
+                        class="text-xs font-bold uppercase text-slate-400">
+
+                        Tanggal Pengajuan
+
+                    </p>
+
+                    <p
+                        id="detailTanggal"
+                        class="text-slate-700 mt-1">
+
+                        -
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- Pesan -->
+
+                <div>
+
+                    <p
+                        class="text-xs font-bold uppercase text-slate-400 mb-2">
+
+                        Pesan
+
+                    </p>
+
+                    <div
+                        id="detailPesan"
+                        class="bg-slate-50 border border-slate-200
+                               rounded-xl p-4 text-sm text-slate-700
+                               leading-relaxed whitespace-pre-wrap">
+
+                        -
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Footer Modal -->
+
+            <div
+                class="px-6 py-4 bg-slate-50 border-t border-slate-200
+                       flex justify-end">
+
+                <button
+                    id="btnTutupDetailBawah"
+                    type="button"
+                    class="px-5 py-2.5 rounded-xl
+                           bg-slate-800 text-white
+                           text-sm font-semibold
+                           hover:bg-slate-700">
+
+                    Tutup
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main
+        id="main-content"
+        class="lg:ml-64 min-h-screen">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
+        <header
+            class="h-20 bg-white border-b border-slate-200
+                   flex items-center justify-between px-8">
+
+            <div>
+
+                <p
+                    class="text-sm text-slate-400">
+
+                    Admin
+
+                </p>
+
+                <h1
+                    class="text-xl font-bold">
+
+                    Pengajuan Masyarakat
+
+                </h1>
+
+            </div>
+
+
+            <div
+                class="flex items-center gap-3">
+
+                <span
+                    id="sessionAdmin"
+                    class="text-sm text-slate-500">
+
+                    Memuat...
+
+                </span>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             CONTENT
+        ================================================== -->
+
+        <section
+            class="p-8">
+
+
+            <!-- Page Title -->
+
+            <div
+                class="mb-8">
+
+                <h2
+                    class="text-2xl font-bold">
+
+                    Daftar Pengajuan
+
+                </h2>
+
+                <p
+                    class="text-slate-500 text-sm mt-1">
+
+                    Pengajuan atau pesan yang dikirim masyarakat melalui halaman publik.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATISTIK
+            ================================================== -->
+
+            <div
+                class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+
+
+                <!-- Total -->
+
+                <div
+                    class="bg-white rounded-2xl
+                           border border-slate-200 p-5">
+
+                    <p
+                        class="text-sm text-slate-500">
+
+                        Total Pengajuan
+
+                    </p>
+
+                    <p
+                        id="totalPengajuan"
+                        class="text-3xl font-bold mt-2">
+
+                        0
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- Baru -->
+
+                <div
+                    class="bg-white rounded-2xl
+                           border border-slate-200 p-5">
+
+                    <p
+                        class="text-sm text-slate-500">
+
+                        Pengajuan Baru
+
+                    </p>
+
+                    <p
+                        id="totalBaru"
+                        class="text-3xl font-bold
+                               text-red-500 mt-2">
+
+                        0
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- Selesai -->
+
+                <div
+                    class="bg-white rounded-2xl
+                           border border-slate-200 p-5">
+
+                    <p
+                        class="text-sm text-slate-500">
+
+                        Pengajuan Selesai
+
+                    </p>
+
+                    <p
+                        id="totalSelesai"
+                        class="text-3xl font-bold
+                               text-green-600 mt-2">
+
+                        0
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 TABEL PENGAJUAN
+            ================================================== -->
+
+            <div
+                class="bg-white rounded-2xl
+                       border border-slate-200
+                       overflow-hidden">
+
+
+                <!-- Table Header -->
+
+                <div
+                    class="p-5 border-b border-slate-200
+                           flex flex-col md:flex-row
+                           gap-4 justify-between">
+
+                    <div>
+
+                        <h3
+                            class="font-bold">
+
+                            Pengajuan Masuk
+
+                        </h3>
+
+                    </div>
+
+
+                    <div
+                        class="flex gap-3">
+
+
+                        <!-- Search -->
+
+                        <input
+                            id="searchPengajuan"
+                            type="text"
+                            placeholder="Cari nama / pesan..."
+                            class="px-4 py-2.5 rounded-xl
+                                   border border-slate-200
+                                   text-sm outline-none
+                                   focus:ring-2
+                                   focus:ring-green-200">
+
+
+                        <!-- Filter -->
+
+                        <select
+                            id="filterStatus"
+                            class="px-4 py-2.5 rounded-xl
+                                   border border-slate-200
+                                   text-sm outline-none">
+
+                            <option value="semua">
+                                Semua Status
+                            </option>
+
+                            <option value="baru">
+                                Baru
+                            </option>
+
+                            <option value="diproses">
+                                Diproses
+                            </option>
+
+                            <option value="selesai">
+                                Selesai
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     LOADING
+                ================================================== -->
+
+                <div
+                    id="loadingPengajuan"
+                    class="p-10 text-center text-slate-500">
+
+                    Memuat pengajuan...
+
+                </div>
+
+
+
+                <!-- =================================================
+                     TABLE
+                ================================================== -->
+
+                <div
+                    id="tableWrapper"
+                    class="overflow-x-auto hidden">
+
+                    <table
+                        class="w-full">
+
+
+                        <thead
+                            class="bg-slate-50
+                                   border-b border-slate-200">
+
+                            <tr>
+
+                                <th
+                                    class="text-left px-6 py-4
+                                           text-xs font-bold
+                                           uppercase text-slate-500">
+
+                                    Nama
+
+                                </th>
+
+                                <th
+                                    class="text-left px-6 py-4
+                                           text-xs font-bold
+                                           uppercase text-slate-500">
+
+                                    Kontak
+
+                                </th>
+
+                                <th
+                                    class="text-left px-6 py-4
+                                           text-xs font-bold
+                                           uppercase text-slate-500">
+
+                                    Kategori
+
+                                </th>
+
+                                <th
+                                    class="text-left px-6 py-4
+                                           text-xs font-bold
+                                           uppercase text-slate-500">
+
+                                    Pesan
+
+                                </th>
+
+                                <th
+                                    class="text-left px-6 py-4
+                                           text-xs font-bold
+                                           uppercase text-slate-500">
+
+                                    Status
+
+                                </th>
+
+                                <th
+                                    class="text-left px-6 py-4
+                                           text-xs font-bold
+                                           uppercase text-slate-500">
+
+                                    Tanggal
+
+                                </th>
+
+                                <th
+                                    class="text-left px-6 py-4
+                                           text-xs font-bold
+                                           uppercase text-slate-500">
+
+                                    Aksi
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="pengajuanTable"
+                            class="divide-y divide-slate-100">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     EMPTY STATE
+                ================================================== -->
+
+                <div
+                    id="emptyPengajuan"
+                    class="hidden p-12 text-center">
+
+                    <div
+                        class="text-4xl mb-3">
+
+                        📭
+
+                    </div>
+
+                    <h3
+                        class="font-bold text-lg">
+
+                        Belum ada pengajuan
+
+                    </h3>
+
+                    <p
+                        class="text-sm text-slate-500 mt-1">
+
+                        Pengajuan dari masyarakat akan muncul di sini.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer
+            class="px-8 py-5 text-center
+                   text-xs text-slate-400">
+
+            © 2026 SI-DESA Margamulya.
+            Dibuat oleh Mahasiswa KKN Tematik Kelompok 11.
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- Library Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Konfigurasi Supabase -->
+<script src="assets/js/supabase.js"></script>
+
+<!-- Admin Core -->
+<script src="assets/js/admin.js"></script>
+
+<!-- Logic Pengajuan -->
+<script src="assets/js/admin-pengajuan.js"></script>
+
+
+</body>
+
+</html>

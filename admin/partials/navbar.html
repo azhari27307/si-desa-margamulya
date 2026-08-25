@@ -1,0 +1,62 @@
+<!-- admin/partials/navbar.html -->
+<nav class="bg-white border-b border-slate-100 h-16 flex items-center justify-between px-4 sm:px-6 shadow-sm sticky top-0 z-30">
+    
+    <!-- Left Section: Mobile Toggle & Breadcrumbs -->
+    <div class="flex items-center gap-4">
+        <button id="sidebar-toggle-mobile" class="lg:hidden text-slate-500 hover:text-primary focus:outline-none p-1 rounded-md">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+
+        <!-- Breadcrumbs -->
+        <div class="hidden sm:flex items-center text-sm text-slate-500" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-2">
+                <li class="inline-flex items-center">
+                    <a href="dashboard.html" class="inline-flex items-center hover:text-primary transition-colors">
+                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+                        </svg>
+                        Admin
+                    </a>
+                </li>
+                <!-- Dynamic Page Name injected by JS or hardcoded per page context if needed, but since this is a partial, we'll keep it simple or hide specific breadcrumb levels. Usually in SPAs or partials, you use JS to set the title. -->
+            </ol>
+        </div>
+    </div>
+
+    <!-- Right Section: Profile & Notifications -->
+    <div class="flex items-center gap-4">
+        
+        <!-- Notification Bell -->
+        <button class="text-slate-400 hover:text-primary transition-colors relative focus:outline-none p-1 rounded-full">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+        </button>
+
+        <!-- Profile Dropdown -->
+        <div class="relative">
+            <button id="profile-menu-btn" class="flex items-center gap-2 focus:outline-none hover:bg-slate-50 p-1 pr-2 rounded-full border border-transparent hover:border-slate-100 transition-all">
+                <img class="h-8 w-8 rounded-full object-cover border border-slate-200" src="https://ui-avatars.com/api/?name=Admin+Desa&background=2E7D32&color=fff" alt="Admin avatar">
+                <span class="text-sm font-medium text-slate-700 hidden sm:block">Admin Desa</span>
+                <svg class="h-4 w-4 text-slate-400 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            
+            <!-- Dropdown Menu -->
+            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-slate-100 py-1 z-50">
+                <div class="px-4 py-2 border-b border-slate-100">
+                    <p class="text-sm text-slate-800 font-semibold">Admin Desa</p>
+                    <p class="text-xs text-slate-500">admin@margamulya.desa.id</p>
+                </div>
+                <a href="#" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors">Profil Saya</a>
+                <a href="#" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-primary transition-colors">Pengaturan</a>
+                <div class="border-t border-slate-100 mt-1"></div>
+                <a href="login.html" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors">Logout</a>
+            </div>
+        </div>
+    </div>
+</nav>

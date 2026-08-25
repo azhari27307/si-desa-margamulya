@@ -1,0 +1,441 @@
+<!-- Google Fonts: Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: '#2E7D32',
+                    secondary: '#66BB6A',
+                    accent: '#FFC107',
+                    background: '#F8FAFC',
+                    card: '#FFFFFF'
+                },
+                fontFamily: {
+                    sans: ['Poppins', 'sans-serif'],
+                }
+            }
+        }
+    }
+</script>
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="assets/css/admin.css">
+
+
+<div class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+
+    <!-- Main Content -->
+    <div
+        id="main-content"
+        class="flex-1 flex flex-col min-w-0 bg-background transition-all duration-300 lg:ml-64 relative overflow-y-auto overflow-x-hidden">
+
+        <!-- Navbar -->
+        <div id="navbar-container"></div>
+
+        <!-- Page Content -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-8">
+
+            <!-- Header -->
+            <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                <div>
+
+                    <a
+                        href="berita.html"
+                        class="inline-flex items-center text-sm font-medium text-slate-500 hover:text-primary mb-2 transition-colors">
+
+                        <svg
+                            class="w-4 h-4 mr-1"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24">
+
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M10 19l-7-7m0 0l7-7m-7 7h18">
+                            </path>
+
+                        </svg>
+
+                        Kembali ke Daftar
+                    </a>
+
+                    <h1 class="text-2xl font-bold text-slate-800">
+                        Edit Berita
+                    </h1>
+
+                    <p class="text-sm text-slate-500 mt-1">
+                        Ubah informasi berita Desa Margamulya.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Form -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 sm:p-8">
+
+                <form id="formEditBerita" class="space-y-6">
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                        <!-- ========================= -->
+                        <!-- BAGIAN KIRI -->
+                        <!-- ========================= -->
+
+                        <div class="lg:col-span-2 space-y-6">
+
+                            <!-- Judul -->
+                            <div>
+
+                                <label
+                                    class="block text-sm font-medium text-slate-700 mb-2">
+
+                                    Judul Berita
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="judul"
+                                    class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary focus:outline-none transition-colors"
+                                    placeholder="Masukkan judul berita"
+                                    required>
+
+                            </div>
+
+
+                            <!-- Slug -->
+                            <div>
+
+                                <label
+                                    class="block text-sm font-medium text-slate-700 mb-2">
+
+                                    Slug
+
+                                </label>
+
+                                <input
+                                type="text"
+                                id="slug"
+                                class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl"
+                                placeholder="contoh-judul-berita">
+
+                                <p class="text-xs text-slate-400 mt-1">
+                                    Digunakan sebagai URL berita.
+                                </p>
+
+                            </div>
+
+
+                            <!-- Excerpt -->
+                            <div>
+
+                                <label
+                                    class="block text-sm font-medium text-slate-700 mb-2">
+
+                                    Ringkasan Berita
+
+                                </label>
+
+                                <textarea
+                                    id="ringkasan"
+                                    rows="4"
+                                    class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl"
+                                    placeholder="Ringkasan singkat berita"
+                                ></textarea>
+
+                            </div>
+
+
+                            <!-- Isi -->
+                            <div>
+
+                                <label
+                                    class="block text-sm font-medium text-slate-700 mb-2">
+
+                                    Isi Berita
+
+                                </label>
+
+                                <textarea
+                                    id="isi"
+                                    rows="12"
+                                    class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary focus:outline-none transition-colors"
+                                    placeholder="Masukkan isi berita"
+                                    required></textarea>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ========================= -->
+                        <!-- BAGIAN KANAN -->
+                        <!-- ========================= -->
+
+                        <div class="space-y-6">
+
+                            <!-- Kategori -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+
+                                <label
+                                    class="block text-sm font-medium text-slate-700 mb-2">
+
+                                    Kategori
+
+                                </label>
+
+                                <select
+                                    id="kategori"
+                                    class="w-full px-4 py-2 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary focus:outline-none transition-colors"
+                                    required>
+
+                                    <option value="">
+                                        Pilih Kategori...
+                                    </option>
+
+                                    <option value="desa">
+                                        Desa
+                                    </option>
+
+                                    <option value="pemerintahan">
+                                        Pemerintahan
+                                    </option>
+
+                                    <option value="kegiatan">
+                                        Kegiatan
+                                    </option>
+
+                                    <option value="pendidikan">
+                                        Pendidikan
+                                    </option>
+
+                                    <option value="pertanian">
+                                        Pertanian
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                           <!-- =====================================================
+     GAMBAR UTAMA
+===================================================== -->
+
+<div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+
+    <label class="block text-sm font-medium text-slate-700 mb-2">
+        Gambar Utama
+    </label>
+
+    <p class="text-xs text-slate-400 mb-3">
+        Pilih gambar dari komputer. Format JPG, PNG, atau WEBP.
+        Maksimal 5 MB.
+    </p>
+
+
+    <!-- INPUT FILE -->
+
+    <input
+        type="file"
+        id="gambarFile"
+        accept="image/jpeg,image/png,image/webp"
+        class="block w-full text-sm text-slate-600
+               file:mr-4
+               file:py-2.5
+               file:px-4
+               file:rounded-xl
+               file:border-0
+               file:text-sm
+               file:font-semibold
+               file:bg-green-50
+               file:text-green-700
+               hover:file:bg-green-100
+               cursor-pointer"
+    >
+
+
+    <!-- NAMA FILE -->
+
+    <p
+        id="namaFileGambar"
+        class="text-xs text-slate-400 mt-2"
+    >
+        Belum memilih gambar baru
+    </p>
+
+
+    <!-- PREVIEW -->
+
+    <div
+        class="mt-4 rounded-xl overflow-hidden
+               border border-slate-200
+               aspect-video bg-slate-100"
+    >
+
+        <img
+            id="previewGambar"
+            src=""
+            alt="Preview gambar"
+            class="w-full h-full object-cover hidden"
+        >
+
+
+        <!-- EMPTY STATE -->
+
+        <div
+            id="noImage"
+            class="w-full h-full min-h-[180px]
+                   flex flex-col items-center
+                   justify-center text-slate-400"
+        >
+
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-10 h-10 mb-2"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+            >
+
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-9-7h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+
+            </svg>
+
+            <span class="text-sm">
+                Belum ada gambar
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+                            <!-- Penulis -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+
+                                <label
+                                    class="block text-sm font-medium text-slate-700 mb-2">
+
+                                    Penulis
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="penulis"
+                                    class="w-full px-4 py-2 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary focus:outline-none transition-colors"
+                                    placeholder="Nama Penulis">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================= -->
+                    <!-- BUTTON -->
+                    <!-- ========================= -->
+
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-6 border-t border-slate-100">
+
+                        <!-- Hapus -->
+                        <button
+                            type="button"
+                            id="btnHapus"
+                            class="px-4 py-2.5 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-xl transition-colors">
+                            Hapus Berita
+                        </button>
+
+
+                        <!-- Tombol kanan -->
+                        <div class="flex items-center gap-3">
+
+                            <a
+                                href="berita.html"
+                                class="px-5 py-2.5 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
+
+                                Batal
+
+                            </a>
+
+
+                            <button
+                                type="submit"
+                                id="btnSimpan"
+                                class="px-5 py-2.5 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-green-800 transition-colors shadow-sm shadow-primary/30 flex items-center gap-2">
+
+                                <svg
+                                    class="w-4 h-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24">
+
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4">
+                                    </path>
+
+                                </svg>
+
+                                Simpan Perubahan
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </main>
+
+
+        <!-- Footer -->
+        <div id="footer-container"></div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="/admin/assets/js/components/toast.js"></script>
+<script src="/admin/assets/js/supabase.js"></script>
+<script src="/admin/assets/js/auth-guard.js"></script>
+<script src="/admin/assets/js/admin.js"></script>
+<script src="/admin/assets/js/edit-berita.js"></script>
+
+</body>
+</html>

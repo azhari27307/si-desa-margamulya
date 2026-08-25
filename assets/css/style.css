@@ -1,0 +1,23 @@
+/* Custom CSS Tambahan */
+/* Kita mengandalkan Tailwind, file ini hanya untuk animasi spesifik atau gaya yang sulit ditulis dalam utility classes */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Animasi untuk menu mobile (slide/fade) */
+#mobile-menu {
+    transition: all 0.3s ease-in-out;
+}
+
+#mobile-menu.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+}
+
+#mobile-menu:not(.hidden) {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}

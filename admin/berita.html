@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Berita - SI-DESA Margamulya Admin</title>
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32',
+                        secondary: '#66BB6A',
+                        accent: '#FFC107',
+                        background: '#F8FAFC',
+                        card: '#FFFFFF'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="bg-background text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-primary selection:text-white">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar Container -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main Content Area -->
+        <div id="main-content" class="flex-1 flex flex-col min-w-0 bg-background transition-all duration-300 lg:ml-64 relative overflow-y-auto overflow-x-hidden">
+            
+            <!-- Navbar Container -->
+            <div id="navbar-container"></div>
+
+            <!-- Page Content -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8">
+                
+                <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-800">Daftar Berita</h1>
+                        <p class="text-sm text-slate-500 mt-1">Kelola publikasi berita desa Margamulya.</p>
+                    </div>
+                    <div>
+                        <a href="tambah-berita.html" class="inline-flex items-center justify-center px-4 py-2 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-green-800 transition-colors shadow-sm shadow-primary/30">
+                            <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                            </svg>
+                            Tambah Berita
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Table Content Placeholder -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                    
+                    <div class="p-4 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="relative w-full sm:w-64">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                            </div>
+                            <input
+                                    type="text"
+                                    id="searchBerita"
+                                    class="block w-full pl-10 pr-3 py-2 border border-slate-200 rounded-lg focus:ring-primary/50 focus:border-primary text-sm transition-colors bg-slate-50"
+                                    placeholder="Cari berita...">
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <!-- Skeleton Table -->
+                        <table class="w-full text-left text-sm text-slate-500">
+                            <thead class="bg-slate-50 text-slate-700 text-xs uppercase font-semibold">
+                                <tr>
+                                    <th scope="col" class="px-6 py-4 rounded-tl-2xl">Judul</th>
+                                    <th scope="col" class="px-6 py-4">Kategori</th>
+                                    <th scope="col" class="px-6 py-4">Tanggal</th>
+                                    <th scope="col" class="px-6 py-4 text-right rounded-tr-2xl">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="beritaTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="p-4 sm:p-6 border-t border-slate-100">
+                        <div class="flex items-center justify-between animate-pulse">
+                            <div class="h-4 bg-slate-200 rounded w-1/4"></div>
+                            <div class="h-8 bg-slate-200 rounded w-32"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- Footer Container -->
+            <div id="footer-container"></div>
+            
+        </div>
+    </div>
+
+    <!-- Core JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase.js"></script>
+    <script src="assets/js/components/toast.js"></script>
+    <script src="assets/js/auth-guard.js"></script>
+    <script src="assets/js/admin.js"></script>
+    <script src="assets/js/berita.js"></script>
+</body>
+</html>

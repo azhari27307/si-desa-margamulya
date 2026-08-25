@@ -1,0 +1,192 @@
+/* admin/assets/css/admin.css */
+
+/*
+ * Custom styles for SI-DESA Admin Dashboard
+ * Menggunakan Tailwind CSS sebagai dasar.
+ */
+
+/* =====================================================
+   GLOBAL
+   ===================================================== */
+
+   html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+
+/* =====================================================
+   SIDEBAR
+   ===================================================== */
+
+#admin-sidebar {
+    width: 16rem;
+    transition:
+        width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Transisi sidebar */
+.sidebar-transition {
+    transition:
+        width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* =====================================================
+   MENU SIDEBAR
+   ===================================================== */
+
+#admin-sidebar .menu-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* Icon menu */
+#admin-sidebar .menu-item svg {
+    flex-shrink: 0;
+}
+
+/*
+ * Teks menu dalam kondisi normal
+ * Dipaksa tampil agar menu:
+ * Berita
+ * Pengumuman
+ * Agenda
+ * Galeri
+ * UMKM
+ * tetap terlihat.
+ */
+#admin-sidebar .menu-text {
+    display: block !important;
+    opacity: 1;
+    visibility: visible;
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   MENU AKTIF
+   ===================================================== */
+
+#admin-sidebar .menu-item.active {
+    background-color: rgb(46 125 50 / 0.1);
+    color: #2E7D32;
+    border-right: 4px solid #2E7D32;
+}
+
+
+/* =====================================================
+   SIDEBAR COLLAPSE DESKTOP
+   ===================================================== */
+
+#admin-sidebar.sidebar-collapsed {
+    width: 5rem;
+}
+
+/* Sembunyikan teks ketika sidebar di-collapse */
+#admin-sidebar.sidebar-collapsed .menu-text {
+    display: none !important;
+}
+
+/* Posisi icon ketika collapse */
+#admin-sidebar.sidebar-collapsed .menu-item {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Logo/text sidebar ketika collapse */
+#admin-sidebar.sidebar-collapsed .sidebar-text {
+    display: none;
+}
+
+
+/* =====================================================
+   RESPONSIVE MOBILE
+   ===================================================== */
+
+@media (max-width: 1023px) {
+
+    #admin-sidebar {
+        width: 16rem;
+    }
+
+    /*
+     * Pada mobile sidebar tidak menggunakan
+     * mode collapse desktop.
+     */
+    #admin-sidebar.sidebar-collapsed {
+        width: 16rem;
+    }
+
+    #admin-sidebar.sidebar-collapsed .menu-text {
+        display: block !important;
+    }
+
+    #admin-sidebar.sidebar-collapsed .menu-item {
+        justify-content: flex-start;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+
+/* =====================================================
+   LOADING SKELETON
+   ===================================================== */
+
+/* Animasi skeleton menggunakan Tailwind animate-pulse */
+
+
+/* =====================================================
+   UTILITY
+   ===================================================== */
+
+.text-nowrap {
+    white-space: nowrap;
+}
+/* =====================================================
+   FONT GLOBAL ADMIN
+   ===================================================== */
+
+   body,
+   button,
+   input,
+   textarea,
+   select,
+   table,
+   th,
+   td {
+       font-family: 'Poppins', sans-serif;
+   }
+   
+   
+   /* =====================================================
+      FONT TABEL UMKM
+      ===================================================== */
+   
+   #umkm-table-body,
+   #umkm-table-body * {
+       font-family: 'Poppins', sans-serif !important;
+   }

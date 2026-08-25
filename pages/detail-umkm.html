@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Detail UMKM - SI-DESA Margamulya</title>
+
+
+    <!-- Google Fonts -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Custom CSS -->
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css"
+    >
+
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+
+        tailwind.config = {
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        primary: '#2E7D32',
+
+                        secondary: '#66BB6A',
+
+                        accent: '#FFC107',
+
+                        background: '#F8FAFC',
+
+                        card: '#FFFFFF'
+
+                    },
+
+
+                    fontFamily: {
+
+                        sans: ['Poppins', 'sans-serif']
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+</head>
+
+
+<body
+    class="bg-background text-slate-800 font-sans antialiased"
+>
+
+
+    <!-- =================================================
+         NAVBAR
+    ================================================== -->
+
+    <nav
+        id="navbar"
+        class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm"
+    >
+
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
+
+            <div
+                class="flex justify-between items-center h-20"
+            >
+
+
+                <!-- Logo -->
+
+                <a
+                    href="../index.html"
+                    class="flex items-center gap-3"
+                >
+
+                <div class="w-20 h-20 flex items-center justify-center">
+                    <img
+                        src="../assets/images/logo-desa.png"
+                        alt="Logo Desa Margamulya"
+                        class="w-full h-full object-contain"
+                    >
+                </div>
+
+
+                    <div>
+
+                        <span
+                            class="font-bold text-xl tracking-tight text-primary leading-none block"
+                        >
+                            SI-DESA
+                        </span>
+
+                        <span
+                            class="font-semibold text-xs tracking-wider text-slate-500 uppercase leading-none block mt-1"
+                        >
+                            Margamulya
+                        </span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- Desktop Menu -->
+
+                <div
+                    class="hidden lg:flex items-center space-x-6"
+                >
+
+                    <a
+                        href="../index.html"
+                        class="text-slate-600 hover:text-primary transition-colors font-medium"
+                    >
+                        Beranda
+                    </a>
+
+                    <a
+                        href="profil.html"
+                        class="text-slate-600 hover:text-primary transition-colors font-medium"
+                    >
+                        Profil Desa
+                    </a>
+
+                    <a
+                        href="informasi.html"
+                        class="text-slate-600 hover:text-primary transition-colors font-medium"
+                    >
+                        Berita
+                    </a>
+
+                    <a
+                        href="pengumuman.html"
+                        class="text-slate-600 hover:text-primary transition-colors font-medium"
+                    >
+                        Pengumuman
+                    </a>
+
+                    <a
+                        href="agenda.html"
+                        class="text-slate-600 hover:text-primary transition-colors font-medium"
+                    >
+                        Agenda
+                    </a>
+
+                    <a
+                        href="umkm.html"
+                        class="text-primary font-semibold border-b-2 border-primary py-1"
+                    >
+                        UMKM
+                    </a>
+
+                    <a
+                        href="galeri.html"
+                        class="text-slate-600 hover:text-primary transition-colors font-medium"
+                    >
+                        Galeri
+                    </a>
+
+                    <a
+                        href="kontak.html"
+                        class="text-slate-600 hover:text-primary transition-colors font-medium"
+                    >
+                        Kontak
+                    </a>
+
+                </div>
+
+
+                <!-- CTA -->
+
+                <div class="hidden lg:flex">
+
+                    <a
+                        href="../admin/login.html"
+                        class="bg-primary hover:bg-green-800 text-white px-6 py-2.5 rounded-xl font-semibold transition-all shadow-lg shadow-primary/30"
+                    >
+                        Kelola Web
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <section
+        class="pt-32 pb-16 bg-primary relative overflow-hidden"
+    >
+
+        <div
+            class="absolute inset-0 opacity-10 pointer-events-none"
+        >
+
+            <div
+                class="absolute -top-24 -left-24 w-96 h-96 bg-white rounded-full blur-3xl"
+            ></div>
+
+            <div
+                class="absolute bottom-0 right-0 w-80 h-80 bg-accent rounded-full blur-3xl"
+            ></div>
+
+        </div>
+
+
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10"
+        >
+
+            <!-- Breadcrumb -->
+
+            <div
+                class="flex items-center gap-2 text-sm text-green-100 mb-5"
+            >
+
+                <a
+                    href="umkm.html"
+                    class="hover:text-white transition-colors"
+                >
+                    UMKM Desa
+                </a>
+
+                <span>/</span>
+
+                <span class="text-white font-medium">
+                    Detail UMKM
+                </span>
+
+            </div>
+
+
+            <h1
+                class="text-3xl md:text-4xl font-extrabold text-white"
+            >
+                Detail UMKM
+            </h1>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main
+        class="relative z-20 -mt-8 pb-20"
+    >
+
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
+
+
+            <!-- Loading -->
+
+            <div
+                id="loadingState"
+                class="bg-white rounded-3xl shadow-xl border border-slate-100 p-16 text-center"
+            >
+
+                <div
+                    class="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin mx-auto mb-5"
+                ></div>
+
+                <p class="text-slate-500">
+                    Memuat detail UMKM...
+                </p>
+
+            </div>
+
+
+
+            <!-- Error -->
+
+            <div
+                id="errorState"
+                class="hidden bg-white rounded-3xl shadow-xl border border-slate-100 p-16 text-center"
+            >
+
+                <div
+                    class="w-16 h-16 mx-auto mb-5 rounded-full bg-red-50 flex items-center justify-center"
+                >
+
+                    <svg
+                        class="w-8 h-8 text-red-500"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12"
+                        />
+
+                    </svg>
+
+                </div>
+
+
+                <h2
+                    class="text-2xl font-bold text-slate-800 mb-2"
+                >
+                    Data UMKM Tidak Ditemukan
+                </h2>
+
+
+                <p
+                    class="text-slate-500 mb-6"
+                >
+                    Data UMKM yang Anda cari tidak tersedia.
+                </p>
+
+
+                <a
+                    href="umkm.html"
+                    class="inline-flex items-center gap-2 bg-primary hover:bg-green-800 text-white px-6 py-3 rounded-xl font-semibold transition-colors"
+                >
+
+                    Kembali ke UMKM
+
+                    <svg
+                        class="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M15 19l-7-7 7-7"
+                        />
+
+                    </svg>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- Detail -->
+
+            <article
+                id="detailUMKM"
+                class="hidden bg-white rounded-3xl shadow-xl shadow-slate-200/50 overflow-hidden border border-slate-100"
+            >
+
+                <div
+                    class="grid lg:grid-cols-2"
+                >
+
+
+                    <!-- FOTO -->
+
+                    <div
+                        class="relative h-80 sm:h-96 lg:h-[600px] bg-slate-100"
+                    >
+
+                        <img
+                            id="umkmImage"
+                            src=""
+                            alt="Foto UMKM"
+                            class="w-full h-full object-cover"
+                        >
+
+
+                        <!-- Badge -->
+
+                        <div
+                            id="featuredBadge"
+                            class="hidden absolute top-6 left-6"
+                        >
+
+                            <span
+                                class="inline-flex items-center px-4 py-2 rounded-xl bg-amber-500 text-white text-sm font-bold shadow-lg"
+                            >
+                                UMKM Unggulan
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- INFORMASI -->
+
+                    <div
+                        class="p-8 lg:p-12 flex flex-col justify-center"
+                    >
+
+
+                        <!-- Kategori -->
+
+                        <span
+                            id="umkmCategory"
+                            class="text-amber-600 font-bold tracking-wider text-sm uppercase mb-3"
+                        >
+                            UMKM
+                        </span>
+
+
+                        <!-- Nama -->
+
+                        <h2
+                            id="umkmName"
+                            class="text-3xl lg:text-4xl font-extrabold text-slate-800 leading-tight mb-5"
+                        >
+                            -
+                        </h2>
+
+
+                        <!-- Deskripsi -->
+
+                        <p
+                            id="umkmDescription"
+                            class="text-slate-600 text-lg leading-relaxed mb-8"
+                        >
+                            -
+                        </p>
+
+
+
+                        <!-- Informasi UMKM -->
+
+                        <div
+                            class="space-y-4 border-t border-slate-100 pt-6"
+                        >
+
+
+                            <!-- Pemilik -->
+
+                            <div
+                                class="flex items-start gap-4"
+                            >
+
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-green-50 text-primary flex items-center justify-center flex-shrink-0"
+                                >
+
+                                    <svg
+                                        class="w-5 h-5"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7-7"
+                                        />
+
+                                    </svg>
+
+                                </div>
+
+
+                                <div>
+
+                                    <p
+                                        class="text-xs text-slate-400 uppercase font-semibold"
+                                    >
+                                        Pemilik
+                                    </p>
+
+                                    <p
+                                        id="umkmOwner"
+                                        class="text-slate-700 font-medium mt-1"
+                                    >
+                                        -
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- Alamat -->
+
+                            <div
+                                class="flex items-start gap-4"
+                            >
+
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-green-50 text-primary flex items-center justify-center flex-shrink-0"
+                                >
+
+                                    <svg
+                                        class="w-5 h-5"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"
+                                        />
+
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                                        />
+
+                                    </svg>
+
+                                </div>
+
+
+                                <div>
+
+                                    <p
+                                        class="text-xs text-slate-400 uppercase font-semibold"
+                                    >
+                                        Alamat
+                                    </p>
+
+                                    <p
+                                        id="umkmAddress"
+                                        class="text-slate-700 font-medium mt-1"
+                                    >
+                                        -
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- Harga -->
+
+                            <div
+                                class="flex items-start gap-4"
+                            >
+
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-green-50 text-primary flex items-center justify-center flex-shrink-0"
+                                >
+
+                                    <svg
+                                        class="w-5 h-5"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"
+                                        />
+
+                                    </svg>
+
+                                </div>
+
+
+                                <div>
+
+                                    <p
+                                        class="text-xs text-slate-400 uppercase font-semibold"
+                                    >
+                                        Kisaran Harga
+                                    </p>
+
+                                    <p
+                                        id="umkmPrice"
+                                        class="text-slate-700 font-medium mt-1"
+                                    >
+                                        -
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Tombol kembali -->
+
+                        <div class="mt-8">
+
+                            <a
+                                href="umkm.html"
+                                class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-green-800 text-white px-6 py-3 rounded-xl font-semibold transition-colors"
+                            >
+
+                                <svg
+                                    class="w-5 h-5"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M15 19l-7-7 7-7"
+                                    />
+
+                                </svg>
+
+                                Kembali ke UMKM
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =================================================
+         FOOTER
+    ================================================== -->
+
+    <footer
+        class="bg-slate-900 pt-12 pb-8"
+    >
+
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
+
+            <div
+                class="flex flex-col md:flex-row justify-between items-center gap-4"
+            >
+
+                <div>
+
+                    <span
+                        class="font-bold text-xl text-white"
+                    >
+                        SI-DESA
+                    </span>
+
+                    <span
+                        class="text-slate-400 ml-2"
+                    >
+                        Margamulya
+                    </span>
+
+                </div>
+
+
+                <p
+                    class="text-slate-500 text-sm"
+                >
+                    &copy; 2026 Pemerintah Desa Margamulya.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =================================================
+         SUPABASE
+    ================================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    ></script>
+
+
+    <script
+        src="../assets/js/supabase.js"
+    ></script>
+
+
+    <!-- =================================================
+         DETAIL UMKM LOGIC
+    ================================================== -->
+
+    <script
+        src="../assets/js/detail-umkm.js"
+    ></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Pengumuman - SI-DESA MARGAMULYA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32',
+                        secondary: '#66BB6A',
+                        accent: '#FFC107',
+                        background: '#F8FAFC',
+                        card: '#FFFFFF'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-primary selection:text-white">
+
+    <!-- NAVBAR -->
+    <nav id="navbar"
+        class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm transition-all duration-300">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+
+                <a href="../index.html" class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+                    <div class="w-20 h-20 flex items-center justify-center">
+                        <img
+                            src="../assets/images/logo-desa.png"
+                            alt="Logo Desa Margamulya"
+                            class="w-full h-full object-contain"
+                        >
+                    </div>
+                    <div>
+                        <span class="font-bold text-xl tracking-tight text-primary leading-none block">SI-DESA</span>
+                        <span class="font-semibold text-xs tracking-wider text-slate-500 uppercase leading-none block mt-1">
+                            Margamulya
+                        </span>
+                    </div>
+                </a>
+
+                <div class="hidden lg:flex items-center space-x-6">
+                    <a href="../index.html" class="text-slate-600 hover:text-primary transition-colors font-medium py-1 text-sm xl:text-base">Beranda</a>
+                    <a href="profil.html" class="text-slate-600 hover:text-primary transition-colors font-medium py-1 text-sm xl:text-base">Profil Desa</a>
+                    <a href="informasi.html" class="text-slate-600 hover:text-primary transition-colors font-medium py-1 text-sm xl:text-base">Berita</a>
+                    <a href="pengumuman.html" class="text-primary font-semibold border-b-2 border-primary py-1">Pengumuman</a>
+                    <a href="agenda.html" class="text-slate-600 hover:text-primary transition-colors font-medium py-1 text-sm xl:text-base">Agenda</a>
+                    <a href="umkm.html" class="text-slate-600 hover:text-primary transition-colors font-medium py-1 text-sm xl:text-base">UMKM</a>
+                    <a href="galeri.html" class="text-slate-600 hover:text-primary transition-colors font-medium py-1 text-sm xl:text-base">Galeri</a>
+                    <a href="kontak.html" class="text-slate-600 hover:text-primary transition-colors font-medium py-1 text-sm xl:text-base">Kontak</a>
+                </div>
+
+                <div class="hidden lg:flex">
+                    <a href="../admin/login.html"
+                        class="bg-primary hover:bg-green-800 text-white px-6 py-2.5 rounded-xl font-semibold transition-all shadow-lg shadow-primary/30 hover:-translate-y-0.5 whitespace-nowrap">
+                        Kelola Web
+                    </a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="btn-mobile-menu"
+                        class="text-slate-600 hover:text-primary focus:outline-none p-2 bg-slate-100 rounded-lg">
+                        <svg class="icon-menu h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+
+                        <svg class="icon-close h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute w-full bg-white border-b border-slate-100 shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="../index.html" class="block px-4 py-3 text-slate-600 hover:bg-slate-50 hover:text-primary font-medium rounded-lg">Beranda</a>
+                <a href="profil.html" class="block px-4 py-3 text-slate-600 hover:bg-slate-50 hover:text-primary font-medium rounded-lg">Profil Desa</a>
+                <a href="informasi.html" class="block px-4 py-3 text-slate-600 hover:bg-slate-50 hover:text-primary font-medium rounded-lg">Berita</a>
+                <a href="pengumuman.html" class="block px-4 py-3 bg-primary/5 text-primary font-semibold rounded-lg">Pengumuman</a>
+                <a href="agenda.html" class="block px-4 py-3 text-slate-600 hover:bg-slate-50 hover:text-primary font-medium rounded-lg">Agenda</a>
+                <a href="umkm.html" class="block px-4 py-3 text-slate-600 hover:bg-slate-50 hover:text-primary font-medium rounded-lg">UMKM</a>
+                <a href="galeri.html" class="block px-4 py-3 text-slate-600 hover:bg-slate-50 hover:text-primary font-medium rounded-lg">Galeri</a>
+                <a href="kontak.html" class="block px-4 py-3 text-slate-600 hover:bg-slate-50 hover:text-primary font-medium rounded-lg">Kontak</a>
+
+                <div class="pt-4 px-2">
+                    <a href="../admin/login.html"
+                        class="block w-full text-center bg-primary text-white px-6 py-3 rounded-xl font-semibold">
+                        Kelola Web
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- MAIN -->
+    <main class="pt-28 pb-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- BREADCRUMB -->
+            <nav class="flex text-sm text-slate-500 mb-6" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-1 md:space-x-2">
+                    <li>
+                        <a href="../index.html" class="hover:text-primary transition-colors">Beranda</a>
+                    </li>
+
+                    <li>
+                        <div class="flex items-center">
+                            <span class="mx-1 text-slate-400">/</span>
+                            <a href="pengumuman.html" class="hover:text-primary transition-colors">Pengumuman Desa</a>
+                        </div>
+                    </li>
+
+                    <li>
+                        <div class="flex items-center">
+                            <span class="mx-1 text-slate-400">/</span>
+                            <span class="text-slate-800 font-medium">Detail</span>
+                        </div>
+                    </li>
+                </ol>
+            </nav>
+
+
+            <!-- DETAIL CARD -->
+            <div id="detailCard"
+                class="bg-white rounded-[2rem] shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden mb-10 relative">
+
+                <div id="detailTopAccent" class="h-3 w-full bg-gradient-to-r from-rose-500 to-rose-700"></div>
+
+                <div class="p-6 md:p-10 lg:p-12">
+
+                    <!-- BADGE + METADATA -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-100">
+
+                        <div class="flex flex-wrap gap-2">
+                            <span id="detailCategory"
+                                class="bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1.5 rounded-md uppercase tracking-wider">
+                                Pengumuman
+                            </span>
+
+                            <span id="detailImportant"
+                                class="hidden inline-flex items-center gap-1.5 bg-rose-100 text-rose-700 text-xs font-bold px-3 py-1.5 rounded-md uppercase tracking-wider">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+                                Penting
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-4 text-sm text-slate-500 font-medium">
+
+                            <div class="flex items-center gap-1.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5v12a2 2 0 002 2z" />
+                                </svg>
+                                <span id="detailDate">-</span>
+                            </div>
+
+                            <div id="detailTimeWrapper" class="hidden sm:flex items-center gap-1.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span id="detailTime">-</span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 text-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                                <span id="detailAuthor">Pemdes</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- TITLE -->
+                    <h1 id="detailTitle"
+                        class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-800 leading-tight mb-8">
+                        Memuat pengumuman...
+                    </h1>
+
+
+                    <!-- HIGHLIGHT -->
+                    <div id="detailHighlight"
+                        class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-5 md:p-6 mb-8 relative overflow-hidden">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="h-32 w-32 text-rose-100 absolute -right-4 -bottom-4 opacity-50 pointer-events-none"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+
+                        <h4 class="text-rose-800 font-bold mb-4 relative z-10 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            RINGKASAN KEGIATAN
+                        </h4>
+
+                        <div class="grid sm:grid-cols-3 gap-4 relative z-10">
+
+                            <div class="bg-white/80 backdrop-blur rounded-xl p-4 border border-rose-100">
+                                <p class="text-xs text-slate-500 uppercase font-bold mb-1">Tanggal</p>
+                                <p id="eventDate" class="font-semibold text-slate-800">-</p>
+                            </div>
+
+                            <div class="bg-white/80 backdrop-blur rounded-xl p-4 border border-rose-100">
+                                <p class="text-xs text-slate-500 uppercase font-bold mb-1">Waktu</p>
+                                <p id="eventTime" class="font-semibold text-slate-800">-</p>
+                            </div>
+
+                            <div class="bg-white/80 backdrop-blur rounded-xl p-4 border border-rose-100">
+                                <p class="text-xs text-slate-500 uppercase font-bold mb-1">Lokasi Terdampak</p>
+                                <p id="eventLocation" class="font-semibold text-slate-800">-</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- CONTENT -->
+                    <article id="detailContent"
+                        class="text-base md:text-lg text-slate-700 leading-relaxed space-y-6 mb-12">
+                        <p>Memuat isi pengumuman...</p>
+                    </article>
+
+
+                    <!-- SIGNATURE -->
+                    <div id="signatureBlock" class="mt-12 text-right">
+
+                        <p id="signatureDate" class="text-slate-600 mb-1"></p>
+
+                        <p id="signaturePosition" class="font-bold text-slate-800">
+                            Kepala Desa Margamulya
+                        </p>
+
+                        <div
+                            class="h-16 w-32 ml-auto my-2 border-b-2 border-slate-300 opacity-50 border-dashed"
+                            title="Tanda tangan kepala desa">
+                        </div>
+
+                        <p id="signatureName"
+                            class="font-bold text-slate-800 underline decoration-2 underline-offset-4">
+                        </p>
+                    </div>
+
+
+                    <hr class="border-slate-100 mb-8">
+
+
+                    <!-- SHARE -->
+                    <div
+                        class="flex flex-col sm:flex-row justify-between items-center gap-6 bg-slate-50 p-6 rounded-2xl">
+
+                        <a href="pengumuman.html"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-slate-200 text-slate-700 font-semibold px-6 py-3 rounded-xl hover:text-primary hover:border-primary transition-colors shadow-sm">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20"
+                                fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
+                                    clip-rule="evenodd" />
+                            </svg>
+
+                            Kembali ke Daftar
+                        </a>
+
+
+                        <div class="w-full sm:w-auto flex items-center justify-center sm:justify-end gap-3">
+
+                            <span class="text-slate-500 font-medium text-sm hidden md:inline">
+                                Teruskan:
+                            </span>
+
+                            <button
+                                class="share-wa w-11 h-11 rounded-full bg-green-100 text-green-600 flex items-center justify-center hover:bg-green-600 hover:text-white transition-colors"
+                                title="Bagikan ke WhatsApp">
+
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.391.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+                                </svg>
+                            </button>
+
+                            <button
+                                class="share-link w-11 h-11 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center hover:bg-slate-600 hover:text-white transition-colors"
+                                title="Salin Tautan">
+
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                                </svg>
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- RELATED -->
+            <div class="mb-12">
+                <h3 class="text-xl font-bold text-slate-800 mb-6">
+                    Pengumuman Terbaru Lainnya
+                </h3>
+
+                <div id="relatedAnnouncements" class="grid sm:grid-cols-2 gap-4">
+                    <div class="text-slate-400 text-sm">
+                        Memuat pengumuman lainnya...
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 pt-16 pb-8">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-12">
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </div>
+
+                        <div>
+                            <span class="font-bold text-xl text-white block leading-none">SI-DESA</span>
+                            <span class="font-semibold text-xs text-slate-400 uppercase tracking-wider block mt-1">
+                                Margamulya
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-400 text-sm leading-relaxed mt-4">
+                        Sistem Informasi Desa Margamulya adalah portal resmi pelayanan publik dan transparansi
+                        pemerintahan desa yang terintegrasi secara digital.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2">
+                        <li><a href="../index.html" class="text-slate-400 hover:text-primary text-sm">Beranda</a></li>
+                        <li><a href="profil.html" class="text-slate-400 hover:text-primary text-sm">Profil Desa</a></li>
+                        <li><a href="informasi.html" class="text-slate-400 hover:text-primary text-sm">Berita</a></li>
+                        <li><a href="pengumuman.html" class="text-slate-400 hover:text-primary text-sm">Pengumuman</a></li>
+                        <li><a href="agenda.html" class="text-slate-400 hover:text-primary text-sm">Agenda</a></li>
+                        <li><a href="umkm.html" class="text-slate-400 hover:text-primary text-sm">UMKM</a></li>
+                        <li><a href="galeri.html" class="text-slate-400 hover:text-primary text-sm">Galeri</a></li>
+                        <li><a href="kontak.html" class="text-slate-400 hover:text-primary text-sm">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Layanan Desa</h4>
+                    <p class="text-slate-400 text-sm mb-4">
+                        Butuh bantuan atau informasi layanan administrasi? Hubungi pengelola desa kami.
+                    </p>
+                    <a href="kontak.html"
+                        class="inline-block bg-primary hover:bg-green-700 text-white px-5 py-2 rounded-lg font-medium text-sm">
+                        Hubungi Desa
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm">
+                    &copy; 2026 Pemerintah Desa Margamulya. Dibuat oleh Mahasiswa KKN Tematik Kelompok 11.
+                </p>
+
+                <div class="flex space-x-4">
+                    <a href="javascript:void(0)" class="text-slate-500 hover:text-white">Facebook</a>
+                    <a href="javascript:void(0)" class="text-slate-500 hover:text-white">Instagram</a>
+                    <a href="javascript:void(0)" class="text-slate-500 hover:text-white">YouTube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JS -->
+      <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Supabase Configuration -->
+    <script src="../assets/js/supabase.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/detail-pengumuman.js"></script>
+
+</body>
+</html>

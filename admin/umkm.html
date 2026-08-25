@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kelola UMKM - SI-DESA Margamulya</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32',
+                        secondary: '#66BB6A',
+                        accent: '#FFC107',
+                        background: '#F8FAFC',
+                        card: '#FFFFFF'
+                    },
+
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS Admin -->
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+
+
+<body class="bg-background text-slate-800 font-sans antialiased">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
+
+
+        <!-- Main Content -->
+        <div
+            id="main-content"
+            class="flex-1 flex flex-col min-w-0 bg-background transition-all duration-300 lg:ml-64 overflow-y-auto"
+        >
+
+            <!-- Navbar -->
+            <div id="navbar-container"></div>
+
+
+            <!-- Content -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8">
+
+                <!-- Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-800">
+                            Kelola UMKM
+                        </h1>
+
+                        <p class="text-sm text-slate-500 mt-1">
+                            Kelola data UMKM Desa Margamulya.
+                        </p>
+                    </div>
+
+                    <a
+                        href="tambah-umkm.html"
+                        class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-green-800 text-white px-5 py-3 rounded-xl font-semibold text-sm shadow-lg shadow-primary/20 transition-all"
+                    >
+
+                        <svg
+                            class="w-5 h-5"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M12 4v16m8-8H4"
+                            />
+                        </svg>
+
+                        Tambah UMKM
+
+                    </a>
+
+                </div>
+
+
+                <!-- Search -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 mb-6">
+
+                    <div class="relative">
+
+                        <svg
+                            class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0z"
+                            />
+                        </svg>
+
+                        <input
+                            type="text"
+                            id="search-umkm"
+                            placeholder="Cari nama UMKM..."
+                            class="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary text-sm"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Table -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+
+                    <div class="overflow-x-auto">
+
+                        <table class="w-full text-sm font-sans">
+
+                            <thead class="bg-slate-50 border-b border-slate-100">
+
+                                <tr>
+                            
+                                    <th class="px-6 py-4 text-left font-semibold text-slate-600">
+                                        UMKM
+                                    </th>
+                            
+                                    <th class="px-6 py-4 text-left font-semibold text-slate-600">
+                                        Kategori
+                                    </th>
+                            
+                                    <th class="px-6 py-4 text-left font-semibold text-slate-600">
+                                        Pemilik
+                                    </th>
+                            
+                                    <th class="px-6 py-4 text-left font-semibold text-slate-600">
+                                        Kontak
+                                    </th>
+                            
+                                    <th class="px-6 py-4 text-left font-semibold text-slate-600">
+                                        Harga
+                                    </th>
+                            
+                                    <!-- Status Unggulan -->
+                                    <th class="px-6 py-4 text-left font-semibold text-slate-600">
+                                        Status
+                                    </th>
+                            
+                                    <th class="px-6 py-4 text-right font-semibold text-slate-600">
+                                        Aksi
+                                    </th>
+                            
+                                </tr>
+                            
+                            </thead>
+
+                            <tbody
+                                id="umkm-table-body"
+                                class="divide-y divide-slate-100"
+                            >
+
+                                <!-- Data UMKM dari Supabase -->
+
+                                <tr>
+
+                                    <td
+                                        colspan="7"
+                                        class="px-6 py-12 text-center text-slate-400"
+                                    >
+                                        Memuat data UMKM...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+
+            <!-- Footer -->
+            <div id="footer-container"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Toast -->
+    <script src="assets/js/components/toast.js"></script>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Supabase Configuration -->
+    <script src="assets/js/supabase.js"></script>
+
+    <!-- Auth Guard -->
+    <script src="assets/js/auth-guard.js"></script>
+
+    <!-- Admin Core -->
+    <script src="assets/js/admin.js"></script>
+
+    <!-- UMKM Logic -->
+    <script src="assets/js/umkm.js"></script>
+
+</body>
+
+</html>

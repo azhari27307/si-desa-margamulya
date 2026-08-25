@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Agenda - SI-DESA Margamulya Admin</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32',
+                        secondary: '#66BB6A',
+                        accent: '#FFC107',
+                        background: '#F8FAFC',
+                        card: '#FFFFFF'
+                    },
+
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+
+<body class="bg-background text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <div class="flex h-screen overflow-hidden">
+
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main -->
+        <div
+            id="main-content"
+            class="flex-1 flex flex-col min-w-0 bg-background transition-all duration-300 lg:ml-64 relative overflow-y-auto overflow-x-hidden"
+        >
+
+            <!-- Navbar -->
+            <div id="navbar-container"></div>
+
+            <!-- Content -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8">
+
+                <!-- Header -->
+                <div class="mb-6">
+
+                    <a
+                        href="agenda.html"
+                        class="inline-flex items-center text-sm text-slate-500 hover:text-primary mb-4"
+                    >
+                        ← Kembali ke Agenda
+                    </a>
+
+                    <h1 class="text-2xl font-bold text-slate-800">
+                        Edit Agenda
+                    </h1>
+
+                    <p class="text-sm text-slate-500 mt-1">
+                        Ubah informasi agenda Desa Margamulya.
+                    </p>
+
+                </div>
+
+
+                <!-- Form -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm">
+
+                    <form
+                        id="formEditAgenda"
+                        class="p-6 space-y-6"
+                    >
+
+                        <!-- Judul -->
+                        <div>
+
+                            <label
+                                for="title"
+                                class="block text-sm font-medium text-slate-700 mb-2"
+                            >
+                                Judul Agenda
+                            </label>
+
+                            <input
+                                type="text"
+                                id="title"
+                                name="title"
+                                required
+                                class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none"
+                                placeholder="Contoh: Rapat Evaluasi BUMDes"
+                            >
+
+                        </div>
+
+
+                        <!-- Kategori -->
+                        <div>
+
+                            <label
+                                for="category"
+                                class="block text-sm font-medium text-slate-700 mb-2"
+                            >
+                                Kategori
+                            </label>
+
+                            <select
+                                id="category"
+                                name="category"
+                                required
+                                class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none bg-white"
+                            >
+
+                                <option value="">
+                                    Pilih kategori
+                                </option>
+
+                                <option value="Desa">
+                                    Desa
+                                </option>
+
+                                <option value="Pemerintahan">
+                                    Pemerintahan
+                                </option>
+
+                                <option value="Masyarakat">
+                                    Masyarakat
+                                </option>
+
+                                <option value="Pendidikan">
+                                    Pendidikan
+                                </option>
+
+                                <option value="Pertanian">
+                                    Pertanian
+                                </option>
+
+                                <option value="UMKM">
+                                    UMKM
+                                </option>
+
+                                <option value="Kegiatan Desa">
+                                    Kegiatan Desa
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Tanggal -->
+                        <div>
+
+                            <label
+                                for="date"
+                                class="block text-sm font-medium text-slate-700 mb-2"
+                            >
+                                Tanggal
+                            </label>
+
+                            <input
+                                type="date"
+                                id="date"
+                                name="date"
+                                required
+                                class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none"
+                            >
+
+                        </div>
+
+
+                        <!-- Waktu -->
+                        <div>
+
+                            <label
+                                for="time"
+                                class="block text-sm font-medium text-slate-700 mb-2"
+                            >
+                                Waktu
+                            </label>
+
+                            <input
+                                type="text"
+                                id="time"
+                                name="time"
+                                required
+                                class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none"
+                                placeholder="Contoh: 19:00 - Selesai"
+                            >
+
+                            <p class="text-xs text-slate-400 mt-2">
+                                Contoh format: 08:00 - 11:00 atau 19:00 - Selesai.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Lokasi -->
+                        <div>
+
+                            <label
+                                for="location"
+                                class="block text-sm font-medium text-slate-700 mb-2"
+                            >
+                                Lokasi
+                            </label>
+
+                            <input
+                                type="text"
+                                id="location"
+                                name="location"
+                                required
+                                class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none"
+                                placeholder="Contoh: Aula Balai Desa Margamulya"
+                            >
+
+                        </div>
+
+
+                        <!-- Deskripsi -->
+                        <div>
+
+                            <label
+                                for="description"
+                                class="block text-sm font-medium text-slate-700 mb-2"
+                            >
+                                Deskripsi
+                            </label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                rows="5"
+                                class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none resize-none"
+                                placeholder="Deskripsi singkat mengenai agenda..."
+                            ></textarea>
+
+                        </div>
+
+
+                        <!-- Status loading -->
+                        <div
+                            id="saveStatus"
+                            class="hidden bg-green-50 text-green-700 rounded-xl px-4 py-3 text-sm"
+                        >
+                            <span id="saveStatusText">
+                                Menyimpan perubahan...
+                            </span>
+                        </div>
+
+
+                        <!-- Button -->
+                        <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+
+                            <a
+                                href="agenda.html"
+                                class="px-5 py-3 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 transition"
+                            >
+                                Batal
+                            </a>
+
+                            <button
+                                type="submit"
+                                id="btnSimpanAgenda"
+                                class="px-5 py-3 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-green-800 transition shadow-sm"
+                            >
+                                Simpan Perubahan
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </main>
+
+
+            <!-- Footer -->
+            <div id="footer-container"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="assets/js/supabase.js"></script>
+
+    <script src="assets/js/components/toast.js"></script>
+    
+    <script src="/admin/assets/js/auth-guard.js"></script>
+
+    <script src="assets/js/admin.js"></script>
+
+    <script src="assets/js/edit-agenda.js"></script>
+
+</body>
+</html>
